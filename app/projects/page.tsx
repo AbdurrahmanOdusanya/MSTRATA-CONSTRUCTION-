@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -187,13 +188,14 @@ export default function ProjectsPage() {
                   <div>
                     {/* Project Image Container */}
                     <div className="relative aspect-[4/3] overflow-hidden bg-neutral-950">
-                      <img
+                      <Image
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
+                        fill
+                        priority={index < 3}
+                        quality={82}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                       
@@ -312,10 +314,14 @@ export default function ProjectsPage() {
             <div className="overflow-y-auto p-6 space-y-6">
               {/* High-Res Main Showcase Image (Strictly Main Project Image Only) */}
               <div className="rounded-lg overflow-hidden aspect-[16/9] bg-neutral-950 border border-neutral-800 relative shadow-inner">
-                <img
+                <Image
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover object-center"
+                  fill
+                  priority
+                  quality={85}
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover object-center"
                 />
                 <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-md border border-neutral-700/80 flex items-center gap-1.5 shadow-md">
                   <span className="w-2 h-2 rounded-full bg-[#FF007B]" />
@@ -377,11 +383,13 @@ export default function ProjectsPage() {
                       >
                         {/* High-Impact Big Image Preview */}
                         <div className="relative aspect-[16/10] rounded-lg overflow-hidden bg-neutral-900">
-                          <img
+                          <Image
                             src={imgItem.src}
                             alt={imgItem.caption}
-                            className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
-                            loading="lazy"
+                            fill
+                            quality={80}
+                            sizes="(max-width: 640px) 100vw, 420px"
+                            className="object-cover group-hover/img:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-50 group-hover/img:opacity-20 transition-opacity" />
                           <span className="absolute top-2.5 left-2.5 bg-black/85 backdrop-blur-sm text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded text-[#FF007B] border border-neutral-700/80 shadow-md">
@@ -489,10 +497,15 @@ export default function ProjectsPage() {
 
             {/* Current Active Image in Full Scale */}
             <div className="relative max-h-[64vh] sm:max-h-[72vh] md:max-h-[76vh] max-w-full flex items-center justify-center">
-              <img
+              <Image
                 src={selectedProject.galleryImages[fullscreenGalleryIndex].src}
                 alt={selectedProject.galleryImages[fullscreenGalleryIndex].caption}
-                className="max-h-[64vh] sm:max-h-[72vh] md:max-h-[76vh] w-auto max-w-full object-contain rounded-lg shadow-2xl border border-neutral-800"
+                width={1600}
+                height={1200}
+                priority
+                quality={90}
+                sizes="95vw"
+                className="max-h-[64vh] sm:max-h-[72vh] md:max-h-[76vh] w-auto h-auto max-w-full object-contain rounded-lg shadow-2xl border border-neutral-800"
               />
             </div>
 
@@ -527,9 +540,13 @@ export default function ProjectsPage() {
                         : 'border border-neutral-800 opacity-60 hover:opacity-100 hover:border-neutral-600'
                     }`}
                   >
-                    <img
+                    <Image
                       src={thumb.src}
                       alt={thumb.caption}
+                      width={72}
+                      height={48}
+                      quality={60}
+                      sizes="72px"
                       className="w-14 h-10 sm:w-18 sm:h-12 object-cover"
                     />
                     <span className="absolute bottom-0 inset-x-0 bg-black/85 text-[8px] sm:text-[9px] text-center text-white font-mono leading-tight py-0.5 truncate">

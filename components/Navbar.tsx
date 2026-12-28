@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Menu, X, Phone, MessageSquare, ArrowRight } from 'lucide-react';
 
 export function Navbar() {
@@ -58,12 +59,14 @@ export function Navbar() {
               className="flex items-center group whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF007B] rounded"
               aria-label="MStrata Construction Company Home"
             >
-              <img
+              <Image
                 src="/images/MSTRATA FOOTER LOGO.png"
                 alt="MStrata Construction Company"
+                width={1889}
+                height={475}
+                priority
+                sizes="(max-width: 640px) 170px, (max-width: 768px) 210px, 260px"
                 className="h-8 sm:h-9 md:h-9 lg:h-10 w-auto max-w-[170px] sm:max-w-[210px] md:max-w-[230px] lg:max-w-[260px] object-contain group-hover:scale-[1.02] transition-transform"
-                loading="eager"
-                referrerPolicy="no-referrer"
               />
             </a>
 

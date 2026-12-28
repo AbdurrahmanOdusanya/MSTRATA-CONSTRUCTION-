@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Reveal } from './Reveal';
 
 export function AboutSection() {
@@ -48,13 +49,13 @@ export function AboutSection() {
               <div className="absolute -bottom-4 -left-4 w-32 h-32 border-b-2 border-l-2 border-neutral-300 rounded-bl-lg -z-0 pointer-events-none" />
 
               <div className="relative z-10 rounded-lg overflow-hidden border border-neutral-200 shadow-xl bg-neutral-100 aspect-[4/3] group">
-                <img
+                <Image
                   src="/images/MSTRATA Team Planning Construction Project.jpg"
                   alt="MStrata team planning construction project"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
+                  fill
+                  quality={82}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import {
   Hammer,
   MessagesSquare,
@@ -130,13 +131,14 @@ export function WhyChooseUsSection() {
 
                 {/* Confident Construction Engineer Portrait (Cutout PNG) */}
                 <div className="relative z-10 w-full flex justify-center items-end pb-0">
-                  <img
+                  <Image
                     src="/images/1791977003154 (2).png"
                     alt="MStrata Construction Lead Engineer on site with hardhat and architectural plans"
+                    width={976}
+                    height={1084}
+                    quality={85}
+                    sizes="(max-width: 640px) 350px, 390px"
                     className="w-full max-w-[350px] sm:max-w-[390px] h-auto object-contain object-bottom align-bottom block drop-shadow-[0_20px_25px_rgba(0,0,0,0.25)] select-none pointer-events-none -mb-px"
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
                   />
                 </div>
               </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -22,14 +23,14 @@ export function HeroSection() {
         <div className="relative rounded-[16px] border border-neutral-200/90 shadow-sm overflow-hidden min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center bg-black text-white p-6 sm:p-10 md:p-14 lg:p-20">
           {/* Background Architectural Photography (Static, No Animation) */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <img
+            <Image
               src="/images/hero_construction_lagos_1791823192443.jpg"
               alt="MStrata Construction Company site in Lagos Nigeria"
-              className="w-full h-full object-cover object-center"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              referrerPolicy="no-referrer"
+              fill
+              priority
+              quality={85}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center"
             />
             {/* Subtle dark gradient overlay to keep text legible */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/50 lg:to-black/35" />

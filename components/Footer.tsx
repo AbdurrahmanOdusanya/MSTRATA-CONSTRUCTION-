@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {
   Instagram,
   Linkedin,
@@ -44,12 +45,13 @@ export function Footer() {
                 className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF007B] rounded-sm transition-opacity hover:opacity-90"
                 aria-label="MStrata Construction Company"
               >
-                <img
+                <Image
                   src="/images/MSTRATA FOOTER LOGO.png"
                   alt="MStrata Construction Company"
+                  width={1889}
+                  height={475}
+                  sizes="(max-width: 640px) 240px, 280px"
                   className="h-10 sm:h-12 w-auto max-w-[240px] sm:max-w-[280px] object-contain object-left block"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
                 />
               </a>
             </div>
@@ -206,12 +208,13 @@ export function Footer() {
             className="w-full overflow-hidden flex items-start aspect-[4.658/1]"
             style={{ aspectRatio: '4.658 / 1' }}
           >
-            <img
+            <Image
               src="/images/MSTRATA FOOTER WATERMARK.png"
               alt="MStrata Construction Company Wordmark"
+              width={3770}
+              height={852}
+              sizes="(max-width: 1280px) 100vw, 1280px"
               className="w-full h-auto object-contain object-top block"
-              loading="eager"
-              referrerPolicy="no-referrer"
             />
           </div>
         </div>
